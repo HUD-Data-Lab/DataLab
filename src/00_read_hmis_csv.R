@@ -7,29 +7,26 @@
 # but WITHOUT ANY WARRANTY; without even the implied warranty of
 # MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
 # GNU Affero General Public License for more details at
-# <https://www.gnu.org/licenses/>. 
+# <https://www.gnu.org/licenses/>.
 
-#source("datalab_functions.R")
-source("https://raw.githubusercontent.com/HUD-Data-Lab/DataLab/main/datalab_functions.R")
-#source("DataLab_Lists.R")
-source("https://raw.githubusercontent.com/HUD-Data-Lab/DataLab/main/DataLab_Lists.R")
-
+# 1. Initialize file selector -- NOTE: expects a zipped folder
 file_source <- file.choose()
 
-for (file in names(hmis_csvs_fy26)){
-  
+# 2. extract files from zipped HMIS CSV format export
+for (file in names(hmis_csvs_fy26)) {
   data <- read_csv(utils::unzip(file_source, paste0(file, ".csv")),
-                   col_types = get(file, hmis_csvs_fy26))
-  
+    col_types = get(file, hmis_csvs_fy26)
+  )
+
   if (exists(file)) {
     data <- get(file) %>%
-      full_join(data, by = intersect(colnames(get(file)),
-                                     colnames(data)))
-  } 
-  
+      full_join(data, by = intersect(
+        colnames(get(file)),
+        colnames(data)
+      ))
+  }
+
   assign(file, data)
-  
+
   file.remove(paste0(file, ".csv"))
 }
-
-source("https://raw.githubusercontent.com/HUD-Data-Lab/DataLab/main/DataLab_hc_variables.R")

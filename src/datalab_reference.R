@@ -218,7 +218,7 @@ library(readxl)
 #                             col_types = c("numeric", "numeric", "text", "text",
 #                                           "text", "logical", "logical", "logical",
 #                                           "numeric", "numeric", "text", "numeric")) %>%
-ResidenceUses <- read_csv("https://raw.githubusercontent.com/HUD-Data-Lab/DataLab/main/SupplementalTables/ResidenceUses.csv",
+ResidenceUses <- read_csv(repo_url("src/reference_tables//ResidenceUses.csv"),
   col_types = "nnccclllnncn"
 ) %>%
   mutate(
@@ -249,7 +249,7 @@ ResidenceUses <- read_csv("https://raw.githubusercontent.com/HUD-Data-Lab/DataLa
 #                                         col_types = c("numeric", "numeric",
 #                                                       "text"))
 
-DestinationClassification <- read_csv("https://raw.githubusercontent.com/HUD-Data-Lab/DataLab/main/SupplementalTables/DestinationClassificationRead.csv",
+DestinationClassification <- read_csv(repo_url("src/reference_tables/DestinationClassificationRead.csv"),
   col_types = "nnc"
 )
 
@@ -263,7 +263,7 @@ DestinationClassification <- read_csv("https://raw.githubusercontent.com/HUD-Dat
 #                            sheet = "DestinationSubsidy",
 #                            col_types = c("numeric", "text"))
 
-subsidy_list <- read_csv("https://raw.githubusercontent.com/HUD-Data-Lab/DataLab/main/SupplementalTables/DestinationSubsidy.csv",
+subsidy_list <- read_csv(repo_url("src/reference_tables/DestinationSubsidy.csv"),
   col_types = "nc"
 )
 
@@ -277,7 +277,7 @@ subsidy_list <- read_csv("https://raw.githubusercontent.com/HUD-Data-Lab/DataLab
 #                           sheet = "IncomeTypes",
 #                           col_types = c("text", "text"))
 
-IncomeTypes <- read_csv("https://raw.githubusercontent.com/HUD-Data-Lab/DataLab/main/SupplementalTables/IncomeTypes.csv",
+IncomeTypes <- read_csv(repo_url("src/reference_tables/IncomeTypes.csv"),
   col_types = "cc"
 )
 
@@ -292,7 +292,7 @@ IncomeTypes <- read_csv("https://raw.githubusercontent.com/HUD-Data-Lab/DataLab/
 #                            sheet = "BenefitTypes",
 #                            col_types = c("text", "text"))
 
-BenefitTypes <- read_csv("https://raw.githubusercontent.com/HUD-Data-Lab/DataLab/main/SupplementalTables/BenefitTypes.csv",
+BenefitTypes <- read_csv(repo_url("src/reference_tables/BenefitTypes.csv"),
   col_types = "cc"
 )
 
@@ -307,7 +307,7 @@ BenefitTypes <- read_csv("https://raw.githubusercontent.com/HUD-Data-Lab/DataLab
 #                              sheet = "InsuranceTypes",
 #                              col_types = c("text", "text"))
 
-InsuranceTypes <- read_csv("https://raw.githubusercontent.com/HUD-Data-Lab/DataLab/main/SupplementalTables/InsuranceTypes.csv",
+InsuranceTypes <- read_csv(repo_url("src/reference_tables/InsuranceTypes.csv"),
   col_types = "cc"
 )
 
@@ -321,7 +321,7 @@ InsuranceTypes <- read_csv("https://raw.githubusercontent.com/HUD-Data-Lab/DataL
 #                              sheet = "EventTypes",
 #                              col_types = c("numeric", "text"))
 
-EventTypes <- read_csv("https://raw.githubusercontent.com/HUD-Data-Lab/DataLab/main/SupplementalTables/EventTypes.csv",
+EventTypes <- read_csv(repo_url("src/reference_tables/EventTypes.csv"),
   col_types = "nc"
 )
 
@@ -515,7 +515,7 @@ assessment_outcomes <- c(
 #                                    sheet = "MoveOnAssistance",
 #                                    col_types = c("numeric", "text"))
 
-moving_on_assistance <- read_csv("https://raw.githubusercontent.com/HUD-Data-Lab/DataLab/main/SupplementalTables/MoveOnAssistance.csv",
+moving_on_assistance <- read_csv(repo_url("src/reference_tables/MoveOnAssistance.csv"),
   col_types = "nc"
 )
 
@@ -744,7 +744,7 @@ referral_results <- c(
 # CSV_columns <- read_excel("SupplementalTables.xlsx",
 #                             sheet = "CSV_Columns") %>%
 
-CSV_columns <- read_csv("https://raw.githubusercontent.com/HUD-Data-Lab/DataLab/main/SupplementalTables/CSV_Columns.csv") %>%
+CSV_columns <- read_csv(repo_url("src/reference_tables/CSV_Columns.csv")) %>%
   mutate(RDataType = case_when(
     str_detect(DataType, "S") ~ "c",
     DataType == "I" ~ "i",
@@ -762,7 +762,7 @@ CSV_columns <- read_csv("https://raw.githubusercontent.com/HUD-Data-Lab/DataLab/
 # youth_education_labels <- read_excel("SupplementalTables.xlsx",
 #                           sheet = "YouthEducationStatus")
 
-youth_education_labels <- read_csv("https://raw.githubusercontent.com/HUD-Data-Lab/DataLab/main/SupplementalTables/YouthEducationStatus.csv")
+youth_education_labels <- read_csv(repo_url("src/reference_tables/YouthEducationStatus.csv"))
 
 # ------------------------------------------------------------------------------
 # ----------------------- Classification List: Sex -------------------------

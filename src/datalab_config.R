@@ -9,21 +9,35 @@
 # GNU Affero General Public License for more details at
 # <https://www.gnu.org/licenses/>.
 
-if(!exists("kit_type")) {
+# Addressing
+repo_owner <- "HUD-Data-Lab"
+repo_name <- "DataLab"
+repo_ref <- "dev"
+
+repo_base <- sprintf(
+  "https://raw.githubusercontent.com/%s/%s/%s",
+  repo_owner,
+  repo_name,
+  repo_ref
+)
+
+repo_url <- function(path) {
+  paste0(repo_base, "/", path)
+}
+
+# Set reporting variables
+if (!exists("kit_type")) {
   kit_type <- ""
 }
 
 if (kit_type == "old_kit") {
-
   relevant_CoC <- "XX-500"
 
   # report_start_date <- ymd(Export[1,]$ExportStartDate)
   # report_end_date <- ymd(Export[1,]$ExportEndDate)
   report_start_date <- ymd("2020-10-1")
   report_end_date <- ymd("2021-9-30")
-
 } else {
-
   relevant_CoC <- "XX-501"
 
   if (exists("lookback_stop_date")) {
